@@ -22,6 +22,57 @@ void verificarFimEntrada(void) {
         exit(0);
     }
 }
+/* Retorna 1 se o nome tem pelo menos uma letra e nenhum numero; 0 caso contrario */
+int nomeValido(char nome[]) {
+    int temLetra = 0;
+
+    for (int i = 0; nome[i] != '\0'; i++) {
+        char c = nome[i];
+
+        if (c >= '0' && c <= '9') {
+            return 0;                       /* encontrou numero: invalido */
+        }
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+            temLetra = 1;                   /* encontrou pelo menos uma letra */
+        }
+    }
+    return temLetra;
+}
+
+/* Retorna quantos dias tem o mes informado, considerando ano bissexto */
+int diasNoMes(int mes, int ano) {
+    int bissexto = (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
+
+    switch (mes) {
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            return 30;
+        case 2:
+            if (bissexto) {
+                return 29;
+            } else {
+                return 28;
+            }
+        default:
+            return 31;
+    }
+}
+
+/* Retorna 1 se a data existe e esta dentro do intervalo aceito; 0 caso contrario */
+int dataValida(int dia, int mes, int ano) {
+    if (ano < ANO_MINIMO || ano > ANO_ATUAL) {
+        return 0;
+    }
+    if (mes < 1 || mes > 12) {
+        return 0;
+    }
+    if (dia < 1 || dia > diasNoMes(mes, ano)) {
+        return 0;
+    }
+    return 1;
+}
 
 /* ---------- Leituras ---------- */
 

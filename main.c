@@ -100,37 +100,6 @@ int lerOpcao(void) {
     return opcao;
 }
 
-/* ---------- Funcao principal ---------- */
-
-int main(void) {
-    char nome[MAX_NOME];
-    int data[3];                    /* dia, mes e ano */
-    int opcao;
-
-    printf("=== Sistema de Cadastro de Aluno e Notas ===\n");
-
-    do {
-        opcao = lerOpcao();
-
-        switch (opcao) {
-            case 1:
-                lerNome(nome);
-                lerData(data);
-                printf("\nAluno %s cadastrado(a) com sucesso!\n", nome);
-                break;
-
-            case 0:
-                printf("Encerrando o programa. Ate logo!\n");
-                break;
-
-            default:
-                printf("Opcao inexistente! Escolha 0, 1, 2 ou 3.\n");
-        }
-    } while (opcao != 0);
-
-    return 0;
-}
-
 /* Le o nome do aluno ate que seja valido */
 void lerNome(char nome[]) {
     int tam, valido;
@@ -184,4 +153,35 @@ void lerData(int data[]) {
     data[0] = dia;
     data[1] = mes;
     data[2] = ano;
+}
+
+/* ---------- Funcao principal ---------- */
+
+int main(void) {
+    char nome[MAX_NOME];
+    int data[3];                    /* dia, mes e ano */
+    int opcao;
+
+    printf("=== Sistema de Cadastro de Aluno e Notas ===\n");
+
+    do {
+        opcao = lerOpcao();
+
+        switch (opcao) {
+            case 1:
+                lerNome(nome);
+                lerData(data);
+                printf("\nAluno %s cadastrado(a) com sucesso!\n", nome);
+                break;
+
+            case 0:
+                printf("Encerrando o programa. Ate logo!\n");
+                break;
+
+            default:
+                printf("Opcao inexistente! Escolha 0, 1, 2 ou 3.\n");
+        }
+    } while (opcao != 0);
+
+    return 0;
 }

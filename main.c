@@ -185,3 +185,56 @@ int main(void) {
 
     return 0;
 }
+void lerNome(char nome[]) {
+    int tam, valido;
+
+    do {
+        printf("Digite o nome completo: ");
+        fgets(nome, MAX_NOME, stdin);
+        verificarFimEntrada();
+
+        valido = 1;
+        tam = strlen(nome);
+
+        if (tam > 0 && nome[tam - 1] == '\n') {
+            nome[tam - 1] = '\0';           /* remove o Enter do final */
+        } else {
+            limparEntrada();                /* nome maior que o vetor */
+            printf("Nome muito longo! Use ate %d caracteres.\n", MAX_NOME - 2);
+            valido = 0;
+        }
+
+        if (valido && !nomeValido(nome)) {
+            printf("Nome invalido! Nao pode ser vazio nem conter numeros.\n");
+            valido = 0;
+        }
+    } while (!valido);
+}
+
+/* Le a data de nascimento e guarda no vetor: data[0]=dia, data[1]=mes, data[2]=ano */
+void lerData(int data[]) {
+    int dia, mes, ano, lidos, valida;
+    char resto;
+
+    do {
+        printf("Digite a data de nascimento (dd/mm/aaaa): ");
+        lidos = scanf("%d/%d/%d%c", &dia, &mes, &ano, &resto);
+        verificarFimEntrada();
+
+        if (lidos != 4 || resto != '\n') {
+            limparEntrada();
+            printf("Formato invalido! Use dd/mm/aaaa.\n");
+            valida = 0;
+        } else if (!dataValida(dia, mes, ano)) {
+            printf("Data inexistente ou fora do intervalo (%d a %d).\n",
+                   ANO_MINIMO, ANO_ATUAL);
+            valida = 0;
+        } else {
+            valida = 1;
+        }
+    } while (!valida);
+
+    data[0] = dia;
+    data[1] = mes;
+    data[2] = ano;
+}

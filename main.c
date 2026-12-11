@@ -160,6 +160,9 @@ void lerData(int data[]) {
 int main(void) {
     char nome[MAX_NOME];
     int data[3];                    /* dia, mes e ano */
+    float notas[NUM_PROVAS];
+    int alunoCadastrado = 0;        /* 0 = nao, 1 = sim */
+    int notasCadastradas = 0;
     int opcao;
 
     printf("=== Sistema de Cadastro de Aluno e Notas ===\n");
@@ -172,6 +175,24 @@ int main(void) {
                 lerNome(nome);
                 lerData(data);
                 printf("\nAluno %s cadastrado(a) com sucesso!\n", nome);
+
+                if (notasCadastradas) {
+                    printf("Aviso: as notas anteriores foram apagadas.\n");
+                }
+                alunoCadastrado = 1;
+                notasCadastradas = 0;   /* novo aluno comeca sem notas */
+                break;
+
+            case 2:
+                if (!alunoCadastrado) {
+                    printf("Cadastre o aluno primeiro (opcao 1).\n");
+                } else {
+                    for (int i = 0; i < NUM_PROVAS; i++) {
+                        notas[i] = lerNota(i + 1);
+                    }
+                    notasCadastradas = 1;
+                    printf("Notas cadastradas com sucesso!\n");
+                }
                 break;
 
             case 0:
@@ -185,56 +206,27 @@ int main(void) {
 
     return 0;
 }
-void lerNome(char nome[]) {
-    int tam, valido;
-
-    do {
-        printf("Digite o nome completo: ");
-        fgets(nome, MAX_NOME, stdin);
-        verificarFimEntrada();
-
-        valido = 1;
-        tam = strlen(nome);
-
-        if (tam > 0 && nome[tam - 1] == '\n') {
-            nome[tam - 1] = '\0';           /* remove o Enter do final */
-        } else {
-            limparEntrada();                /* nome maior que o vetor */
-            printf("Nome muito longo! Use ate %d caracteres.\n", MAX_NOME - 2);
-            valido = 0;
-        }
-
-        if (valido && !nomeValido(nome)) {
-            printf("Nome invalido! Nao pode ser vazio nem conter numeros.\n");
-            valido = 0;
-        }
-    } while (!valido);
-}
-
-/* Le a data de nascimento e guarda no vetor: data[0]=dia, data[1]=mes, data[2]=ano */
-void lerData(int data[]) {
-    int dia, mes, ano, lidos, valida;
+/* Le a nota de uma prova e so retorna quando ela for valida */
+float lerNota(int numeroProva) {
+    float nota;
+    int lidos, valida = 0;
     char resto;
 
-    do {
-        printf("Digite a data de nascimento (dd/mm/aaaa): ");
-        lidos = scanf("%d/%d/%d%c", &dia, &mes, &ano, &resto);
+    while (!valida) {
+        printf("Digite a nota da prova %d (%.0f a %.0f): ",
+               numeroProva, NOTA_MIN, NOTA_MAX);
+        lidos = scanf("%f%c", &nota, &resto);
         verificarFimEntrada();
 
-        if (lidos != 4 || resto != '\n') {
+        if (lidos != 2 || resto != '\n') {
             limparEntrada();
-            printf("Formato invalido! Use dd/mm/aaaa.\n");
-            valida = 0;
-        } else if (!dataValida(dia, mes, ano)) {
-            printf("Data inexistente ou fora do intervalo (%d a %d).\n",
-                   ANO_MINIMO, ANO_ATUAL);
-            valida = 0;
+            printf("Entrada invalida! Digite um numero (use ponto, ex.: 7.5).\n");
+        } else if (!(nota >= NOTA_MIN && nota <= NOTA_MAX)) {
+            printf("Nota invalida! A nota deve estar entre %.0f e %.0f.\n",
+                   NOTA_MIN, NOTA_MAX);
         } else {
             valida = 1;
         }
-    } while (!valida);
-
-    data[0] = dia;
-    data[1] = mes;
-    data[2] = ano;
+    }
+    return nota;
 }

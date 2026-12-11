@@ -155,6 +155,38 @@ void lerData(int data[]) {
     data[2] = ano;
 }
 
+/* ---------- Processamento do vetor de notas ---------- */
+
+float calcularMedia(float notas[], int n) {
+    float soma = 0.0f;
+
+    for (int i = 0; i < n; i++) {
+        soma += notas[i];
+    }
+    return soma / n;
+}
+
+float maiorNota(float notas[], int n) {
+    float maior = notas[0];
+
+    for (int i = 1; i < n; i++) {
+        if (notas[i] > maior) {
+            maior = notas[i];
+        }
+    }
+    return maior;
+}
+
+float menorNota(float notas[], int n) {
+    float menor = notas[0];
+
+    for (int i = 1; i < n; i++) {
+        if (notas[i] < menor) {
+            menor = notas[i];
+        }
+    }
+    return menor;
+}
 /* ---------- Funcao principal ---------- */
 
 int main(void) {

@@ -22,6 +22,7 @@ void verificarFimEntrada(void) {
         exit(0);
     }
 }
+
 /* Retorna 1 se o nome tem pelo menos uma letra e nenhum numero; 0 caso contrario */
 int nomeValido(char nome[]) {
     int temLetra = 0;
@@ -155,6 +156,31 @@ void lerData(int data[]) {
     data[2] = ano;
 }
 
+/* Le a nota de uma prova e so retorna quando ela for valida */
+float lerNota(int numeroProva) {
+    float nota;
+    int lidos, valida = 0;
+    char resto;
+
+    while (!valida) {
+        printf("Digite a nota da prova %d (%.0f a %.0f): ",
+               numeroProva, NOTA_MIN, NOTA_MAX);
+        lidos = scanf("%f%c", &nota, &resto);
+        verificarFimEntrada();
+
+        if (lidos != 2 || resto != '\n') {
+            limparEntrada();
+            printf("Entrada invalida! Digite um numero (use ponto, ex.: 7.5).\n");
+        } else if (!(nota >= NOTA_MIN && nota <= NOTA_MAX)) {
+            printf("Nota invalida! A nota deve estar entre %.0f e %.0f.\n",
+                   NOTA_MIN, NOTA_MAX);
+        } else {
+            valida = 1;
+        }
+    }
+    return nota;
+}
+
 /* ---------- Processamento do vetor de notas ---------- */
 
 float calcularMedia(float notas[], int n) {
@@ -187,6 +213,31 @@ float menorNota(float notas[], int n) {
     }
     return menor;
 }
+
+/* ---------- Exibicao ---------- */
+
+void exibirResultado(char nome[], int data[], float notas[], int n) {
+    float media = calcularMedia(notas, n);
+
+    printf("\n========= RESULTADO =========\n");
+    printf("Aluno: %s\n", nome);
+    printf("Nascimento: %02d/%02d/%04d\n", data[0], data[1], data[2]);
+
+    for (int i = 0; i < n; i++) {
+        printf("Prova %d: %5.2f\n", i + 1, notas[i]);
+    }
+
+    printf("Maior nota: %5.2f\n", maiorNota(notas, n));
+    printf("Menor nota: %5.2f\n", menorNota(notas, n));
+    printf("Media:      %5.2f\n", media);
+
+    if (media >= MEDIA_APROVACAO) {
+        printf("Situacao:   Aprovado(a)\n");
+    } else {
+        printf("Situacao:   Reprovado(a)\n");
+    }
+}
+
 /* ---------- Funcao principal ---------- */
 
 int main(void) {
@@ -227,6 +278,14 @@ int main(void) {
                 }
                 break;
 
+            case 3:
+                if (!alunoCadastrado || !notasCadastradas) {
+                    printf("Cadastre o aluno e as notas antes de ver o resultado.\n");
+                } else {
+                    exibirResultado(nome, data, notas, NUM_PROVAS);
+                }
+                break;
+
             case 0:
                 printf("Encerrando o programa. Ate logo!\n");
                 break;
@@ -237,28 +296,4 @@ int main(void) {
     } while (opcao != 0);
 
     return 0;
-}
-/* Le a nota de uma prova e so retorna quando ela for valida */
-float lerNota(int numeroProva) {
-    float nota;
-    int lidos, valida = 0;
-    char resto;
-
-    while (!valida) {
-        printf("Digite a nota da prova %d (%.0f a %.0f): ",
-               numeroProva, NOTA_MIN, NOTA_MAX);
-        lidos = scanf("%f%c", &nota, &resto);
-        verificarFimEntrada();
-
-        if (lidos != 2 || resto != '\n') {
-            limparEntrada();
-            printf("Entrada invalida! Digite um numero (use ponto, ex.: 7.5).\n");
-        } else if (!(nota >= NOTA_MIN && nota <= NOTA_MAX)) {
-            printf("Nota invalida! A nota deve estar entre %.0f e %.0f.\n",
-                   NOTA_MIN, NOTA_MAX);
-        } else {
-            valida = 1;
-        }
-    }
-    return nota;
 }
